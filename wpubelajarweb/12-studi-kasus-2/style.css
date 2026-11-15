@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+    font-family: "Bebas Neue", sans-serif;
+}
+
+header {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: white;
+    color: #06b6d4;
+    box-shadow: 0 1px  8px rgb(0 0 0/ 0.3);
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 15px;
+}
+
+header .genre-tags {
+    margin-top: 10px;
+}
+
+header .genre-tags .tag {
+    display: inline-block;
+    background-color: #ecebeb85;
+    padding: 6px 16px;
+    margin: 0 5px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    box-shadow: 0 2px  8px #06b6d4;
+}
+
+main {
+    width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+main .profile-card {
+    background-color: white;
+    padding: 40px;
+    margin: 30px 0;
+    border-radius: 12px;
+    box-shadow: 0 1px  8px rgb(0 0 0/ 0.3);
+    text-align: center;
+}
+
+main .profile-card .artist-photo {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    box-shadow: 0 1px  8px #06b6d4;
+    margin-bottom: 20px;
+}
+
+main .profile-card .bio {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+main .profile-card .bio p {
+    margin-bottom: 15px;
+}
+
+main .profile-card .stats {
+    margin-top: 30px;
+}
+
+main .profile-card .stats .stat-item {
+    display: inline-block;
+    width: 150px;
+    padding: 20px; 
+    background-color: #f9f8f8;
+    margin: 10px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px  8px #06b6d4;
+}
+
+main .profile-card .stats .stat-item .stat-value {
+    font-size: 2em;
+    font-weight: bold;
+    color: #06b6d4;
+}
+
+main .profile-card .stats .stat-item .stat-label {
+    font-size: 0.9em;
+    color: #666;
+}
+
+main .discography,
+main .social-links {
+    margin: 50px 0;
+}
+
+main .discography h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+}
+
+main .discography .album-list {
+    text-align: center;
+
+}
+
+main .discography .album-list .album-card {
+    display: inline-block;
+    width: 250px;
+    height: 430px;
+    margin: 15px;
+    padding: 25px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 1px  8px rgb(0 0 0/ 0.3);
+}
+
+main .discography .album-list .album-card img {
+    width: 200px;
+    height: 200px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px  8px rgb(0 0 0/ 0.9);
+}
+
+main .discography .album-list .album-card h3 {
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+main .discography .album-list .album-card p {
+    font-size: 1em;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+main .discography .album-list .album-card .btn-listen {
+    display: inline-block;
+    background-color: #ecebeb85;
+    color: #06b6d4;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 1em;
+    text-decoration: none;
+    box-shadow: 0 2px  8px #06b6d4;
+}
+
+main .discography .album-list .album-card .btn-listen:hover {
+    color: black;
+    box-shadow: 0 2px  8px black;
+    font-weight: bold;
+}
+
+main .social-links {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: #f9f8f8;
+    border-radius: 20px;
+    margin: 30px 0;
+    box-shadow: 0 1px  8px rgb(0 0 0/ 0.3);
+}
+
+main .social-links h2 {
+    font-size: 2em;
+    margin-bottom: 30px;
+}
+
+main .social-links .social-btn {
+    display: inline-block;
+    background-color: #ecebebb2;
+    color: #06b6d4;
+    padding: 12px 30px;
+    margin: 10px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+main .social-links .social-btn:hover {
+    color: black;
+    box-shadow: 0 2px  8px black;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background-color: white;
+    margin-top: 50px;
+    box-shadow: 0 1px  8px rgb(0 0 0/ 0.5);
+}
+
+footer p {
+    margin-bottom: 10px;
+}
+
+footer a {
+    color: #06b6d4;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer a:hover {
+    text-decoration: underline
+}
