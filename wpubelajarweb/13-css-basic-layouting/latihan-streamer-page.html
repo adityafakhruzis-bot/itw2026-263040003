@@ -1,0 +1,373 @@
+<html lang="id"><head>
+    <meta charset="UTF-8">
+    <title>Z-Gamer | FPS Streamer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noticia+Text:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Inter, arial, sans-serif;
+            background: linear-gradient(135deg, #09090b, #1c1917);
+            color: #fefce8;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .top-banner {
+            background: linear-gradient(to right, #facc15, #eab308);
+            color: #09090b;
+            text-align: center;
+            padding: 12px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgb(250 204 21 / 0.25);
+            text-shadow: 1px 1px 2px rgb(255 255 255 / 0.3);
+        }
+
+        .navbar {
+            background-color: #121215;
+            padding: 15px 50px;
+            border-bottom: 2px solid #facc15;
+            overflow: auto;
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+        }
+
+        .navbar .nav-logo {
+            float: left;
+            color: #facc15;
+            font-size: 24px;
+            text-decoration: none;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .navbar .nav-menu {
+            float: right;
+            list-style: none;
+            margin-top: 5px;
+        }
+
+        .navbar .nav-menu li {
+            display: inline-block;
+            margin-left: 25px;
+        }
+
+        .navbar .nav-menu li a {
+            color: #fefce8;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .navbar .nav-menu li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            left: 0;
+            bottom: -4px;
+            background-color: #facc15;
+            transition: width 0.3s;
+        }
+
+        .navbar .nav-menu li a:hover::after {
+            width: 100%;
+        }
+
+        main {
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+
+        main .bio {
+            background-color: #18181b;
+            padding: 35px;
+            border-radius: 16px;
+            margin-bottom: 50px;
+            border: 1px solid #eab308;
+            box-shadow: 0 10px 30px rgb(0 0 0 / 0.6);
+        }
+
+        main .bio img {
+            float: left;
+            width: 160px;
+            height: 160px;
+            border-radius: 12px;
+            margin-right: 20px;
+            margin-bottom: 5px;
+        }
+
+        main .bio h2 {
+            margin-bottom: 15px;
+            font-size: 32px;
+            background: linear-gradient(to right, #fde047, #eab308);
+            background-clip: text;
+            color: transparent;
+        }
+
+        main .bio p {
+            margin-bottom: 15px;
+        }
+
+        main .card-container {
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        main .card-container .profile-wrapper {
+            display: inline-block;
+            border: 6px solid #facc15;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgb(250 204 21 / 0.15);
+            overflow: hidden;
+            position: relative;
+        }
+
+        main .card-container .profile-wrapper img {
+            width: 100%;
+            display: block;
+            max-width: 600px;
+        }
+
+        main .card-container .profile-wrapper .badge {
+            background-color: #ff0000;
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 14px;
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgb(0 0 0 / 0.5);
+        }
+
+        main .schedule {
+            background-color: #18181b;
+            padding: 30px;
+            border: 1px dashed #facc15;
+            margin-bottom: 60px;
+            border-radius: 12px;
+        }
+
+        :is(.schedule, .gallery) h3 {
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 24px;
+        }
+
+        main .schedule ul {
+            list-style: none;
+            text-align: center;
+        }
+
+        main .schedule ul li {
+            margin-bottom: 10px;
+            padding: 10px;
+            transition: 0.3s;
+        }
+
+        main .schedule ul li:nth-child(even) {
+            background-color: rgba(250, 204, 21, 0.08);
+            border-radius: 6px;
+        }
+
+        main .schedule ul li:hover {
+            transform: scale(1.02);
+            color: #fde047;
+        }
+
+        main .schedule ul li b {
+            color: #facc15;
+        }
+
+        main .gallery {
+            text-align: center;
+        }
+
+        main .gallery h3 {
+            text-align: left;
+            margin-bottom: 30px;
+            border-left: 6px solid #facc15;
+            padding-left: 15px;
+        }
+
+        main .gallery .video-item {
+            display: inline-block;
+            width: 23%;
+            margin: 1%;
+            background-color: #18181b;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #3f3f46;
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        main .gallery .video-item:hover {
+            box-shadow: 0 10px 20px rgb(250 204 21 / 0.25);
+            transform: translateY(-5px);
+            cursor: pointer;
+        }
+
+        main .gallery:has(.video-item:hover) .video-item:not(:hover) {
+            opacity: 0.5;
+            filter: grayscale(80%);
+        }
+
+        main .gallery .video-item img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        main .gallery .video-item .video-info {
+            padding: 15px;
+        }
+
+        main .gallery .video-item .video-info h4 {
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        main .gallery .video-item .video-info p {
+            font-size: 11px;
+            color: #eab308;
+        }
+
+        .chat-btn {
+            position: fixed;
+            bottom: 35px;
+            right: 35px;
+            width: 70px;
+            height: 70px;
+            background-color: #facc15;
+            color: #09090b;
+            border-radius: 50%;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 32px;
+            text-align: center;
+            line-height: 70px;
+            box-shadow: 0 15px 30px rgb(250 204 21 / 0.3);
+            transition: 0.3s;
+        }
+
+        .chat-btn:hover {
+            background-color: #fde047;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Promo Banner -->
+    <div class="top-banner">
+        🎇COME BUY A HOODIE AT IBOT13🎇
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="#" class="nav-logo">IBOT13</a>
+        <ul class="nav-menu">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Videos</a></li>
+            <li><a href="#">About</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- About Section -->
+        <section class="bio">
+            <img src="image/ibot13.jpg" alt="IBOT13" class="bio-img">
+            <h2>IBOT 13</h2>
+            <p> IBOT13 (Ade Ariyanto) dimulai dari warnet sejak tahun 2008 sebelum ia meniti karier sebagai pemain
+                profesional Dota 2 pada 2016 bersama tim seperti Anti Fans hingga Bigetron. Setelah memutuskan pensiun
+                dari skena kompetitif demi menyelesaikan kuliah Ilmu Komputer di Universitas Bina Nusantara (BINUS), ia
+                beralih menjadi kreator konten dan streamer YouTube sejak 2019. Namun, setelah lebih dari satu dekade
+                berkutat di Dota 2, ia mencapai titik jenuh dan mulai mencari warna baru dalam dunia siaran langsungnya.
+            </p>
+            <p>Titik balik tersebut membawanya terjun ke dunia FiveM atau GTA V Roleplay pada tahun 2022 setelah diajak
+                oleh temannya, Rusman, di mana kebebasan improvisasi membuatnya jatuh hati dan melahirkan karakter
+                ikonik bernama Gon D. Rong. Lewat persona ceplas-ceplos dan kocak tersebut, ia aktif meramaikan server
+                besar seperti iMe Roleplay, Executive Roleplay, hingga MotionLife Roleplay. Kesuksesan ini berlanjut ke
+                kancah hiburan arus utama setelah kedekatannya dengan Reza Arap sejak era Dota mengantarkannya menjadi
+                bintang tamu di Marapthon musim pertama, hingga resmi bergabung sebagai anggota inti AAA Clan di musim
+                kedua dan ketiga yang makin melambungkan popularitasnya ke layar televisi dan dunia DJ
+            </p>
+        </section>
+
+        <!-- Profile Status -->
+        <section class="card-container">
+            <figure class="profile-wrapper">
+                <span class="badge">● LIVE NOW</span>
+                <img src="image/live.jpg" alt="Main Profile Display">
+            </figure>
+        </section>
+
+        <!-- Weekly Schedule -->
+        <section class="schedule">
+            <h3>🎮 Current Streaming Schedule</h3>
+            <ul>
+                <li>Senin: <b>22.00 - 01.00</b> (Honor of Kings)</li>
+                <li>Rabu: <b>23.00 - 04.00</b> (GTA)</li>
+                <li>Jumat: <b>20.00 - Late</b> (DOTA 2)</li>
+                <li>Sabtu: <b>19.00 - 22.00</b> (Delta Force)</li>
+            </ul>
+        </section>
+
+        <!-- Highlights Gallery -->
+        <section class="gallery">
+            <h3>Latest Highlights</h3>
+
+            <figure class="video-item">
+                <img src="https://i.ytimg.com/vi/jpTl7Uv6MeE/hqdefault.jpg" alt="Clip 1">
+                <figcaption class="video-info">
+                    <h4>NEW BUTTERFLY CAKEP BGT BUSETTT</h4>
+                    <p>6K Views • 1 day ago</p>
+                </figcaption>
+            </figure>
+
+            <figure class="video-item">
+                <img src="https://i.ytimg.com/vi/W7vJ1w1ncB4/hqdefault.jpg" alt="Clip 2">
+                <figcaption class="video-info">
+                    <h4>yey rp</h4>
+                    <p>218K Views • 5 day ago</p>
+                </figcaption>
+            </figure>
+
+            <figure class="video-item">
+                <img src="https://i.ytimg.com/vi/2CTdFsPm2vU/hqdefault.jpg" alt="Clip 3">
+                <figcaption class="video-info">
+                    <h4>gta6 y</h4>
+                    <p>189K Views • 6 days ago</p>
+                </figcaption>
+            </figure>
+
+            <figure class="video-item">
+                <img src="https://i.ytimg.com/vi/dVan_1OrWnc/hqdefault.jpg" alt="Clip 4">
+                <figcaption class="video-info">
+                    <h4>Bravy - Feel The Beat</h4>
+                    <p>100K Views • 2 week ago</p>
+                </figcaption>
+            </figure>
+        </section>
+    </main>
+
+    <!-- Chat Button -->
+    <a href="#" class="chat-btn" title="Join Discord Support">💬</a>
+
+
+
+</body></html>
